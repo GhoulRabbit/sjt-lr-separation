@@ -1,0 +1,342 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cant}{2^{\mathbb N}}
+\newcommand{\ML}{\mathrm{MLR}}
+\newcommand{\SJT}{\mathrm{SJT}}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\leS}{\le_{\SJT}}
+\newcommand{\leR}{\le_{\LR}}
+\newcommand{\nleR}{\nleq_{\LR}}
+\newcommand{\leT}{\le_{\mathrm T}}
+\newcommand{\eqT}{\equiv_{\mathrm T}}
+\newcommand{\Pn}{\mathcal P}
+\newcommand{\Qn}{\mathcal Q}
+\newcommand{\In}{\mathcal I}
+\newcommand{\En}{\mathcal E}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\join}{\bigoplus}
+\newcommand{\co}[1]{\langle #1\rangle}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\om}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\cat}{\mathbin{{}^{\smallfrown}}}
+\newcommand{\de}{\delta}
+\hypersetup{pdftitle={SJT reducibility does not imply LR reducibility},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries SJT reducibility does not imply LR reducibility\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer a question of Downey and Greenberg, asked again by Nies at the 2026 Tianyuan workshop. There is a perfect class $\Pn$ such that every finite join of members is SJT reducible to the halting set, yet every $2$-random real loses its randomness relative to a comeager set of members of $\Pn$. Thus even a Turing ideal inside a single SJT lower cone can have no LR upper bound. The main difficulty is to offer many independent rare events to the paths while keeping the number of possible computational outcomes small. We split a path repeatedly, imposing a local bound on future expenditure on each side branch. A computation can introduce different values at just one split. Suppressing the side branches at the splits where a short trace is at risk leaves enough events to capture any prescribed $2$-random real.
+
+
+\section{A question about two weak reducibilities}
+
+A trace gives a short list of possible outputs of an oracle computation. How much power over randomness can an oracle retain if another oracle can produce arbitrarily short traces for it? With a computable tracing oracle, strong jump-traceability implies $K$-triviality \cite{dg}, hence lowness for Martin-Löf randomness. With two oracles a familiar proof step becomes problematic. In particular, the oracle being traced may have no access to the lists.
+
+Fix an acceptable enumeration of oracle machines and write $J^X(e)=\Phi_e^X(e)$. An order is a positive, unbounded, nondecreasing computable function on $\N=\{0,1,\ldots\}$. For sets $A,B\in\Cant$, write $A\leS B$ if for every order $h$ there is a uniformly $B$-c.e. sequence $(T_e)$ such that
+\[
+     |T_e|\le h(e),\qquad J^A(e)\dn\ \Longrightarrow\ J^A(e)\in T_e .
+\]
+The trace may contain guesses even when the computation diverges. Only its enumeration has access to $B$. In particular the orders are computable without $B$, and the machine whose output is traced has oracle $A$.
+
+Write $\ML^X$ for the reals Martin-Löf random relative to $X$ under fair-coin measure $\lambda$. Thus a real is outside $\ML^X$ if it belongs to every component of a uniformly $X$-effectively open test $(U_n)$ with $\lambda U_n\le 2^{-n}$. Put
+\[
+      A\leR B\quad\Longleftrightarrow\quad \ML^B\subseteq\ML^A.
+\]
+Let $H=\om'$ be the halting set. A $2$-random real belongs to $\ML^H$.
+
+Downey and Greenberg \cite[Question 1.7]{dg} ask whether $A\leS B$ implies $A\leR B$. This is also Question~4.4 of Greenberg, Nies and Turetsky \cite{gnt} and Problem~2.2 of Nies in the Tianyuan list \cite{ty}. We give a negative answer with $B=H$. The witness to failure of randomness can be chosen first.
+
+\begin{theorem}\label{main}
+There is a nonempty perfect class $\Pn\subseteq\Cant$ whose tree of extendible strings is computable in $H$ and which satisfies the following conditions.
+\begin{enumerate}
+\item Every nonempty finite join of members of $\Pn$ is SJT reducible to $H$.
+\item For every $R\in\ML^H$, the set $\{X\in\Pn:R\notin\ML^X\}$ contains a dense $G_\delta$ subset of $\Pn$.
+\end{enumerate}
+Moreover, for every such $R$ and every real $D$, one can choose a witness $X\in\Pn$ uniformly from $H\oplus R\oplus D$ so that
+\begin{equation}
+      R\notin\ML^X,\qquad D\leT H\oplus X\leT H\oplus R\oplus D .
+      \label{coding}
+\end{equation}
+\end{theorem}
+
+Taking any $R\in\ML^H$ and $D=R$ gives
+\[
+     X\leS H,\qquad X\nleR H,\qquad H\oplus X\eqT H\oplus R .
+\] The ideal generated by $\Pn$ lies below $H$ in SJT reducibility. It escapes every countable collection of LR lower cones. We prove these assertions and a stronger independence conclusion in Section~\ref{consequences}.
+
+As Greenberg and Turetsky explain in \cite[Section 4.4]{gt}, when $B\leT A$ the implication holds by relativizing the lowness argument. An adaptive proof can then define computations in response to new trace entries. The present witnesses necessarily lack this access. Ng's theorem \cite[Theorem 6.2.1]{ng}, as reported in \cite[after Proposition 4.2]{gnt}, already gives a perfect class below $H$ in SJT reducibility. Perfectness alone gives no way to spend enough measure across that class to affect randomness. We build the measure requirement into the splitting step, while tracing even computations that use several distinct paths.
+
+\subsection{The cost of a split}
+
+Suppose a path has a budget $b$ left for its randomness test. The budget pays for events at their probabilities. Make $k$ incompatible extensions and give each a separate event of probability $b/2$. The path will pay for only one event, but an observer choosing the path after seeing the random real has $k$ chances. A computation that reads the choice may now require $k$ different trace entries. Deciding all computations with smaller allowances \emph{before} the split has a drawback. Reaching those decisions may use up almost all of $b$. Increasing $k$ to compensate introduces more computations with insufficient allowance.
+
+Instead fix $k$ using the current budget. Divide the expenditure among many successive groups of $k$ alternatives. One alternative in each group leads on to the next group. The other alternatives keep a local restriction on how much more can be spent. We arrange for all $k$ to agree on \emph{which} computations have converged under this restriction, leaving their values free to differ. If a computation has converged, all later groups inherit the value on the continuing alternative. If it has not, none of the side alternatives can ever give a value. Thus each computation can cost us the side alternatives of at most one group. The number of groups can be chosen after counting the small allowances.
+
+
+\section{Finite choices with a trace bound}\label{finite}
+
+\subsection{Records and computations}
+
+A record is a pair $(m,z)$ of integers with $m\ge1$ and $z\ge0$. Charge $2^{-m}$ for it. Encode it by $1^m0\,1^z0$, so that finite sequences of records have unambiguous binary codes. We use $\sigma,\tau$ for such sequences, identify them with their codes when convenient, and write $\wt(\sigma)$ for the sum of the charges. We reserve the symbol $\sigma\cat(m,z)$ for appending one record.
+
+A condition $(\sigma,b)$ specifies the initial records $\sigma$ and a positive dyadic allowance $b\le1$. Its realizations are infinite record sequences extending $\sigma$ such that every finite part of the tail after $\sigma$ has weight strictly less than $b$. There are always realizations, by taking the exponents of future records large enough. We refine a condition by appending a finite sequence of cost $c<b$ and keeping an allowance in $(0,b-c]$. Realizations of a refinement are realizations of the original condition. The construction starts with the empty sequence and allowance one.
+
+Take a finite list of conditions, called the frontier. Their stems are pairwise incompatible. A query consists of an index $e$ and an ordered nonempty tuple of \emph{distinct} frontier positions $(i_0,\ldots,i_{a-1})$. On realizations it asks for
+\[
+              J^{X_{i_0}\oplus\cdots\oplus X_{i_{a-1}}}(e) .
+\]
+We interleave the binary bits in the given order. No computation in a query has direct access to $H$.
+
+\begin{lemma}\label{decide}
+Using $H$ we can refine the conditions to decide any finite list of queries. For each query either a finite computation on the resulting stems fixes its value or it diverges on every tuple of realizations of the resulting conditions.
+\end{lemma}
+\begin{proof}
+Ask whether there are finite record extensions within the respective strict allowances on which the computation halts, using only bits already written. This is a c.e. question. In the affirmative case find witnesses and append the extensions, retaining the unused allowances. In the negative case any convergent computation on realizations would already be witnessed by finite initial segments, a contradiction. Proceed through the list. All decisions persist under refinement.
+\end{proof}
+
+The use of distinct positions permits each query to use a given condition in at most one coordinate. When a condition splits, its different successors will first be used together in queries made at a later frontier.
+
+\subsection{One expansion of the frontier}
+
+An expansion replaces one designated position by several incompatible successors and refines each other position to just one successor. For the purposes of the old queries, we may substitute \emph{any one} of the successors of the designated position. We call the distinguished continuing sequence of extensions the spine. A mark on a successor is a new record prefix $\tau=\sigma\cat(m,z)$ in its stem, of weight $2^{-m}$ for the mark alone. The whole prefix identifies the mark.
+
+\begin{lemma}[Expansion]\label{expand}
+Suppose the designated position has allowance $b$ equal to a power of two. Fix an integer $r\ge1$ and put $k=2r+1$. Let $N$ be a power of two. Take a finite list of queries and distinguish at most $N/2$ of them as tight. There is an expansion, computable in $H$, with at most $1+N(k-1)$ successors at the designated position, such that
+\begin{enumerate}
+\item Every old query is decided for each choice of successor. Across all choices, a tight query has at most one defined value. Any other query has at most $k$ defined values.
+\item For each of two colors there are marked successors with distinct marks of total weight at least $rb/4$. Each such mark extends the old stem properly and belongs to only one successor. The two collections are disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First decide the queries omitting the designated position by refining just the other positions. We call these other conditions the parameters. They will have a single common refinement through the whole expansion. Put
+\[
+       \de=\frac{b}{2N}=2^{-m}.
+\]
+At the start of step $j$, counting from one, the unused part of the original allowance is at least $2(N-j+1)\de$. We verify this invariant as we go.
+
+Perform $N$ steps along the spine, spending strictly less than $2\de$ at each step. At the start of a step let $\sigma$ be the current spine stem. For each of many distinct labels $z$, try the condition
+\begin{equation}
+                 \big(\sigma\cat(m,z),\de\big).
+                 \label{trial}
+\end{equation}
+The new record costs $\de$ and the trial has less than another $\de$ to spend on finite extensions. Decide every query involving the designated position by Lemma~\ref{decide}, using this trial at that position. Record the refined trial and its \emph{profile}, the subset of queries with a defined value. Keep the refined parameters for the next trial. Only the designated position starts afresh at \eqref{trial}, with a new label. This sequential choice is important. A later parameter refinement preserves both outcomes of every earlier decision on its own refined trial, including divergence. All trials are thus compatible with the same final parameters.
+
+If $q$ queries involve the designated position, $(k-1)2^q+1$ trials suffice to find $k$ with the same profile. Select these and choose one of them to continue the spine. Compare their common profile with that at the preceding step, taking the initial profile to be empty. Every earlier positive answer on the spine was witnessed by a finite computation. The stems of the parameters and the spine only extend, so the profiles increase by inclusion. Moreover the previously defined values agree with the spine values at every subsequent trial.
+
+If some tight query first appears at this step, keep only the continuing trial. Otherwise keep the other $k-1$ trials as side successors as well. Mark each of them by the prefix $\sigma\cat(m,z)$ from its own trial, giving $r$ of them each color. Keep the local allowance on every side successor, as reduced by the decisions. On the continuing trial retain the stem, but for the next step use the remainder of the \emph{original} budget of the designated position. This relaxes the local restriction only on the spine. A negative answer there may become positive later. For example, a computation might wait for a second record of cost $\de$ after the one in \eqref{trial}. No finite extension within the trial can supply it, but the next step along the spine does. A negative answer on a side successor stays negative, since its local restriction remains in force. At the last step keep the refined local allowance on the final spine successor as well. All these conditions refine the original one, since each nonempty initial segment of $j$ steps costs strictly less than $2j\de$ and the last trial's unused allowance fits under the original cap.
+
+Fix a query involving the designated position. If it never appears, every retained alternative forces divergence. Otherwise all side successors from earlier steps force divergence. At the first appearance there are at most $k$ values, one on each trial including the continuing one. Later steps can only repeat the continuing value. For a tight query the step of first appearance retained just that one value. This proves the first assertion.
+
+At most $N/2$ steps lose their side successors. The others supply at least $rN/2$ marks of each color, with total weight at least $rN\de/2=rb/4$. Labels separate the trials at a step, and every later mark follows the spine past all earlier side branches. All the marks are consequently on incompatible prefixes. There is also the final spine successor. This proves the claimed size bound and the lemma.
+\end{proof}
+
+
+\section{One table of traces for all finite joins}\label{table}
+
+\subsection{The allowances for trace size}
+
+We need a positive nondecreasing unbounded function $g$ computable in $H$ such that $g(e)\le h(e)$ for all sufficiently large $e$, for each computable order $h$. We also want to list the finite set $\{e:g(e)<d\}$ using $H$, uniformly in $d$. Here is a direct construction. Let $(\varphi_i)$ enumerate the partial computable functions of one variable. Set $u_1=0$. For $j\ge2$ use $H$ to find, for each $i\le j$, a witness $x$ to $\varphi_i(x)\dn\ge j$ if one exists. Take $u_j$ greater than $u_{j-1}$ and all these witnesses, and put
+\[
+                  g(e)=\max\{j:u_j\le e\}.
+\]
+Once $j\ge\max(2,i)$, any order $h=\varphi_i$ has reached $j$ by $u_j$. Moreover $\{e:g(e)<d\}=[0,u_d)$ for $d\ge1$. This gives both desired properties. The function $g$ is an auxiliary bound. The orders in the definition of SJT reducibility remain computable.
+
+\subsection{Choosing which queries to decide}
+
+Let
+\[
+             M(L)=\sum_{a=1}^{L}\frac{L!}{(L-a)!}
+\]
+count all nonempty ordered tuples of distinct positions in a frontier of size $L$. We shall store the answers for each index $e$ just once, when the number of tuples first exceeds $g(e)$. At that point we still work with the \emph{old} tuples.
+
+Organize the frontier as a queue, initially containing just the empty condition of allowance one. At stage $s=0,1,\ldots$ take the first condition for expansion and round its allowance down to a power of two $b$. Choose $r$ so that
+\begin{equation}
+                  rb/4\ge s+2,\qquad k=2r+1 .
+                  \label{budget}
+\end{equation}
+With $L$ the current frontier size, take a power of two $N$ large enough that
+\[
+       N/2\ \ge\ M(L)\,\#\{e:g(e)<kM(L)\}.
+\]
+The right side is already known from $H$, even though we have yet to specify the full list of queries. An upper bound on the new frontier size is $L^+=L+N(k-1)$. For each index $e$ with
+\begin{equation}
+                  M(L)\le g(e)<M(L^+)
+                  \label{range}
+\end{equation}
+include a query for every old tuple. Declare the queries for $e$ tight if $g(e)<kM(L)$. Apply Lemma~\ref{expand}. The number of tight queries was bounded in choosing $N$. No bound other than finiteness is needed on the number of remaining queries.
+
+Put the refined parameters back in their old order and append all successors of the first condition at the end of the queue. If $L'$ is the actual new size, retain the answers for
+\begin{equation}
+                       M(L)\le g(e)<M(L').
+                       \label{retained}
+\end{equation}
+Let $T_e$ be the set of all defined answers for this index, over all old tuples and all successors of the designated position. For a tight index there are at most $M(L)$ answers. Otherwise there are at most $kM(L)$. Thus in both cases
+\begin{equation}
+                           |T_e|\le g(e).
+                           \label{width}
+\end{equation}
+Answers for indices in \eqref{range} above the actual cutoff need not be stored. They will be reconsidered on a later frontier.
+
+Each expansion gives a spine successor and at least one side successor of each color. Thus the frontier size strictly increases. Since $M(1)=1$ and $g$ is positive, \eqref{retained} eventually handles every index exactly once. The whole finite list $T_e$, including its cardinality, is computable from $H$ uniformly in $e$. In particular there is no limit computation in $H$ hidden in the choice of an answer.
+
+\subsection{Paths}
+
+Every position in the queue eventually reaches the front. Parameter refinements keep its place and all new positions enter behind it. At expansion every successor has at least one more record. Consequently the minimum stem length tends to infinity. For example, after all members of a given finite frontier have been expanded, this minimum has increased by at least one record.
+
+Let $\Pn$ be the intersection of the successive finite unions of binary cylinders given by the frontier stems. It is a nonempty perfect class. Every stem has a continuing path, and every path repeatedly reaches a genuine split. The extendible strings of any given length are obtained from the first frontier whose shortest stem has at least that many bits. Hence their tree is computable from $H$. Every path is an infinite sequence of complete records with total weight at most one. It realizes each condition on its history. Indeed every finite extension along it appears inside a later stem and has strictly respected the earlier allowance.
+
+Fix distinct paths $X_0,\ldots,X_{a-1}\in\Pn$. From some stage on they occupy distinct frontier positions. The stage at which $e$ is handled tends to infinity with $e$, since $g(e)\to\infty$. At that stage, for all sufficiently large $e$, the tuple of paths therefore belongs to one of the old tuples, with at most one coordinate at the designated position. The retained answers and Lemma~\ref{expand} give
+\[
+        J^{X_0\oplus\cdots\oplus X_{a-1}}(e)\dn
+          \ \Longrightarrow\
+        J^{X_0\oplus\cdots\oplus X_{a-1}}(e)\in T_e .
+\]
+For a given computable order $h$, we also have $g(e)\le h(e)$ for all sufficiently large $e$. On the finite exceptional set replace the lists by the correct singletons or empty sets. No uniform procedure for finding these exceptions from a path is required. This finite change can depend on the tuple and $h$. It yields the required $H$-c.e. trace, even one with $H$-computable finite lists. Deleting repetitions in a finite join preserves its Turing degree. This proves the first assertion of Theorem~\ref{main}, using the elementary downward closure recalled in Section~\ref{consequences}.
+
+
+\section{A prescribed random real}
+
+For every nonempty record sequence $\tau$ ending in $(m,z)$ reserve a block of $m$ bit positions. All blocks are disjoint and the assignment is computable, for instance by placing them consecutively in order of increasing code length, breaking ties lexicographically. Write $E_\tau$ for the clopen event that all bits of this block are zero. These events are independent, with
+\[
+                     \lambda E_\tau=2^{-m}.
+\]
+Along one path $X\in\Pn$, the sum of these probabilities over its nonempty record prefixes is at most one. A real meeting infinitely many such events fails to be random relative to $X$. Indeed the event that at least $2^d$ of them occur is open uniformly in $X,d$ and has measure at most $2^{-d}$ by the expectation bound. Parsing the path to enumerate the events takes just $X$. It requires neither knowledge of the tree nor a way to recognize which prefixes were used as marks.
+
+Now consider all the marks of color $i$ made at stage $s$. Let $F_{s,i}$ be the event that \emph{none} of their $E_\tau$ occur. The finite sets of marks, and hence these clopen sets, are uniformly computable in $H$. By independence, Lemma~\ref{expand} and \eqref{budget},
+\[
+ \lambda F_{s,i}
+   =\prod_{\tau\text{ marked with }i}(1-\lambda E_\tau)
+   \le\exp\left(-\sum_{\tau\text{ marked with }i}\lambda E_\tau\right)
+   \le e^{-(s+2)}\le 2^{-s-2}.
+\]
+The union over $s\ge d$ and $i\in\{0,1\}$ has measure at most $2^{-d}$. If $R\in\ML^H$, then at every sufficiently late stage, \emph{both} colors offer a successor whose marked event contains $R$.
+
+For every $l$ the paths with a hit on a marked prefix at a stage $s\ge l$ form a relatively open dense subset of $\Pn$. In fact any nonempty basic open set contains a whole frontier cylinder relative to $\Pn$, and the descendants in that cylinder have expansions at arbitrarily late stages. Intersect over $l$. The marks obtained at distinct stages are distinct prefixes, so every path in this dense $G_\delta$ witnesses $R\notin\ML^X$.
+
+To obtain \eqref{coding}, follow a single path. Whenever its current condition is expanded, read the next bit of $D$ and take a marked successor of that color whose event contains $R$. Use the first such choice in the construction order. If all events of that color miss, use the first marked successor of that color anyway. This procedure is uniform in $H\oplus R\oplus D$ and never waits for a proof of randomness. Only finitely many fallback choices are needed for a $2$-random $R$. Conversely $H\oplus X$ recovers the successive choices by following the incompatible stems and reading their colors, including at the fallback steps. This completes the proof of Theorem~\ref{main}.
+
+For fixed $R\in\ML^H$ the selector, as a function of $D$, is a continuous injection of Cantor space. Its image is therefore a perfect set of witnesses, all for the same $R$. One can also choose $X$ to witness failure for any given countable family of $2$-random reals at once, by intersecting their dense $G_\delta$ sets in $\Pn$.
+
+
+\section{Lower cones and finite joins}\label{consequences}
+
+Write $\In$ for the Turing ideal generated by $\Pn$, consisting of the sets Turing reducible to a nonempty finite join of its members. We use downward closure of $\leS$ under Turing reducibility. If $Z\leT X$, choose a computable strictly increasing function $p$ with $J^Z(e)\simeq J^X(p(e))$ by simulation and padding. To obtain the order bound $h$ for $Z$, trace $J^X$ with the computable order $h(\min\{e:p(e)\ge n\})$ at $n$ and take the lists at $p(e)$. Replacing $J^Z$ in this simulation by any partial $Z$-computable function gives the equivalent formulation with traces for all such functions. The simulation also preserves computability of finite lists in the upper oracle.
+
+\begin{corollary}\label{ideal}
+Every member of $\In$ is SJT reducible to $H$. For any countable sequence of oracles $(B_j)$, comeager many $X\in\Pn$ satisfy $X\nleR B_j$ for every $j$.
+\end{corollary}
+\begin{proof}
+The first assertion follows from Theorem~\ref{main} and downward closure. Choose $R$ random relative to $H\oplus\join_j B_j$. Then $R$ is $2$-random and belongs to every $\ML^{B_j}$. Apply the second assertion of the theorem to this $R$.
+\end{proof}
+
+The coding assertion also locates witnesses of relatively low complexity in the arithmetical hierarchy. There is a $2$-random $R\leT H'$ by taking a path through the complement of a component of a universal $H$-Martin-Löf test, choosing a component of measure less than one and using $H'$ to decide extendibility in the $H$-computable tree. With $D=H'$ we get
+\[
+        X\leS H,\quad X\nleR H,\qquad H\oplus X\eqT H'.
+\]
+In particular the full SJT lower cone of $H$ is not closed under join. To see why, enumerate all uniformly $H$-c.e. tables as $(W^H_{i,n})_{i,n\in\N}$. On input $e$ use $H'$ to choose the least $v\le e+1$ absent from the first $e+1$ distinct entries of $W^H_{e,e}$, or from the entire list if it is shorter. Membership in this truncation is c.e.\ in $H$, so the choice is effective. This total function has no $H$-c.e. trace of bound $e+1$. Thus $H'\not\leS H$ by the same padding argument. Question~4.3 of \cite{gnt} concerns jump-traceable upper oracles. The halting set lies outside that class.
+
+\subsection{Separating paths even over an auxiliary oracle}
+
+We can arrange independence while retaining the failure of an LR upper bound. For an empty join use the computable zero real.
+\begin{theorem}\label{independent}
+Given any countable sequence $(B_j)$ there is a nonempty perfect subclass $\Qn\subseteq\Pn$ such that
+\begin{equation}
+ X\nleR B_j\oplus\join_{Y\in F}Y
+ \quad\text{for each }j,\ X\in\Qn,\quad
+ F\subseteq\Qn\setminus\{X\}\text{ finite}.
+ \label{free}
+\end{equation}
+No countable collection of LR lower cones covers $\Qn$, even with upper oracles chosen after $\Qn$.
+\end{theorem}
+
+\begin{proof}
+Use prefix-free Kolmogorov complexity $K^X$ with a fixed optimal oracle machine. By Kjos-Hanssen, Miller and Solomon \cite[Theorem 2.6]{kms}, $X\leR Z$ implies $K^Z(w)\le K^X(w)+O(1)$ for all finite binary strings $w$. A path $X$ describes each nonempty record prefix $\tau$ of itself, ending in $(m,z)$, at cost
+\begin{equation}
+                     K^X(\tau)\le m+c_0
+                     \label{short}
+\end{equation}
+for a fixed $c_0$. Indeed a single oracle algorithm requests a description of length $m$ for each such prefix, stopping before the total request weight would exceed one. The Kraft--Chaitin algorithm meets the requests uniformly. The stopping rule handles arbitrary oracles, and it never fires on $\Pn$.
+
+A cone in this proof means the intersection of $\Pn$ with a binary cylinder, always taken nonempty. In any cone we can find finitely many incompatible marked prefixes, each extendible in the cone, whose marks have total weight greater than any given bound. Use one late expansion inside the cone and \eqref{budget}.
+
+Fix disjoint cones $U,V_1,\ldots,V_a$, an index $j$ and a nonnegative integer $c$. We can shrink those cones so that every choice $X\in U$ and $Y_i\in V_i$ in the smaller cones violates
+\begin{equation}
+      K^{B_j\oplus Y_1\oplus\cdots\oplus Y_a}(w)\le K^X(w)+c
+                       \quad\text{for all }w .
+      \label{simulate}
+\end{equation}
+Choose in $U$ a finite family of the indicated prefixes of total mark weight greater than $2^{c+c_0}$. For each such $\tau$ let $O_\tau$ consist of the tuples in $\prod_i V_i$ on which the left side of \eqref{simulate} at $\tau$ is at most $m(\tau)+c_0+c$, with $m(\tau)$ the final exponent of $\tau$. This is relatively open since a halting computation reads only finitely many oracle bits. If every $O_\tau$ were dense, their finite intersection would contain a tuple. At that tuple the descriptions of distinct strings would have total weight greater than one. This contradicts the prefix-free condition. Thus for some $\tau$ a smaller product of cones misses $O_\tau$. Restrict $U$ to the paths extending this $\tau$ and use \eqref{short}. The argument also covers $a=0$ with the one-point empty product.
+
+Now start with $\Pn$ and proceed in rounds. At round $l\ge1$, split each current cone into a finite family of at least two disjoint subcones on a fresh set of incompatible marks of total weight greater than $l$. Within this finite frontier shrink cones successively as above for all $j,c,a\le l$ and all ordered choices of $a+1$ distinct cones. Shrinking preserves both the marks and every violation already arranged. Make the stem lengths at least $l$. Intersect the successive finite unions to obtain $\Qn$. Distinct final paths are eventually in distinct cones. Varying $c$ proves \eqref{free}.
+
+Every relative cone in $\Qn$ still contains finite families of marked prefixes of arbitrarily large total mark weight. In fact each cone retained at a split has a path in the intersection. For any fixed oracle $Z$ and constant $c$, the paths $X\in\Qn$ satisfying $K^Z(w)\le K^X(w)+c$ for all $w$ form a closed set, since a violation is witnessed by a short computation relative to $X$. This closed set has empty interior by the same weight argument with no $Y_i$. The Baire category theorem now excludes any countable cover by LR lower cones.
+\end{proof}
+
+Consequently the finite subsets of $\Qn$, ordered by inclusion, embed into the LR degrees via finite Turing joins. Inclusion gives Turing reducibility, and a path in the set difference witnesses failure of the other comparison by \eqref{free}. All the representing joins remain SJT reducible to $H$. The thinning in Theorem~\ref{independent} need not preserve the $H$-computable tree of Theorem~\ref{main}. It preserves the large families of marks, which suffice for the last assertion.
+
+\section*{Acknowledgment}
+Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the question, developed the construction and proofs, searched the literature, wrote the manuscript and carried out the accompanying finite checks. The checks concern the finite combinatorics and measure estimates. The proofs of the theorems are given in the text.
+
+\begin{thebibliography}{9}
+\bibitem{ty}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu and H. Zhang,
+\href{https://arxiv.org/pdf/2608.26628v2\#page=4}{Open problems in mathematical logic},
+arXiv:2608.26628v2 (2026), Problem~2.2, p.~4.
+
+\bibitem{dg}
+R. Downey and N. Greenberg,
+\href{https://doi.org/10.1007/s11856-011-0217-z}{Strong jump-traceability II: $K$-triviality},
+\emph{Israel J. Math.} \textbf{191} (2012), 647--665.
+Question~1.7 in the \href{https://homepages.ecs.vuw.ac.nz/~greenberg/Papers/28-sjt2.pdf\#page=4}{author manuscript}.
+
+\bibitem{gnt}
+N. Greenberg, A. Nies and D. Turetsky,
+\href{https://doi.org/10.1017/jsl.2026.10228}{Characterising SJT reducibility},
+\emph{J. Symbolic Logic}, published online 24 June 2026.
+Numbering follows \href{https://arxiv.org/pdf/2602.23572v2\#page=19}{arXiv:2602.23572v2}.
+
+\bibitem{gt}
+N. Greenberg and D. Turetsky,
+\href{https://doi.org/10.1017/bsl.2017.38}{Strong jump-traceability},
+\emph{Bull. Symbolic Logic} \textbf{24} (2018), 147--164.
+See \href{https://homepages.ecs.vuw.ac.nz/~greenberg/Papers/48-BSL-SJT.pdf\#page=14}{Section~4.4}.
+
+\bibitem{kms}
+B. Kjos-Hanssen, J. S. Miller and R. Solomon,
+\href{https://doi.org/10.1112/jlms/jdr072}{Lowness notions, measure and domination},
+\emph{J. London Math. Soc.} \textbf{85} (2012), 869--888.
+Numbering follows \href{https://arxiv.org/pdf/1408.2898\#page=4}{arXiv:1408.2898}.
+
+\bibitem{ng}
+K. M. Ng,
+\href{https://ir.wgtn.ac.nz/handle/123456789/21447}{\emph{Computability, Traceability and Beyond}},
+Ph.D. thesis, Victoria University of Wellington, 2009.
+Theorem~6.2.1 as cited in \cite[Section 4.1]{gnt}.
+\end{thebibliography}
+\end{document}

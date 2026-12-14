@@ -1,0 +1,9 @@
+Increasing histories, tight sets and split sizes checked: 224544
+Histories and tight sets with exactly half the steps discarded: 3696
+Finite machines, labels tried: 260  retained leaves: 5
+Distinct output counts: [3, 1, 3, 1, 1]  (tight coordinates 1 and 3)
+Negative control: removing an early side cap breaks the singleton bound.
+Ordered tuples through size 8, width boundaries and 4999 cutoff tests passed.
+Exact two-color miss estimates checked per color: 1200
+Disjoint block patterns checked for misses and hit thresholds: 34048
+Finite checks passed.
