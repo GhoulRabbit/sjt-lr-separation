@@ -1,0 +1,41 @@
+name = "sjt_lr_separation"
+version = "1.1.0"
+defaultTargets = ["SJT"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "SJT"
+roots = [
+  "SJT",
+  "SJTBands",
+  "SJTBlocks",
+  "SJTCapture",
+  "SJTCode",
+  "SJTCounting",
+  "SJTCutoff",
+  "SJTCylinders",
+  "SJTExpansion",
+  "SJTForest",
+  "SJTGlobal",
+  "SJTLeaves",
+  "SJTMeasure",
+  "SJTOrder",
+  "SJTPaths",
+  "SJTPerfect",
+  "SJTProfiles",
+  "SJTQueries",
+  "SJTQueues",
+  "SJTRealizations",
+  "SJTRecords",
+  "SJTRows",
+  "SJTSpine",
+  "SJTStep",
+  "SJTTests"
+]

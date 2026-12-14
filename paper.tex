@@ -46,7 +46,7 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries SJT reducibility does not imply LR reducibility\par}
 \vspace{5pt}{\large Zirun Nie\par}
 Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+15 December 2026 \quad Version 1.1
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -300,8 +300,13 @@ Every relative cone in $\Qn$ still contains finite families of marked prefixes o
 
 Consequently the finite subsets of $\Qn$, ordered by inclusion, embed into the LR degrees via finite Turing joins. Inclusion gives Turing reducibility, and a path in the set difference witnesses failure of the other comparison by \eqref{free}. All the representing joins remain SJT reducible to $H$. The thinning in Theorem~\ref{independent} need not preserve the $H$-computable tree of Theorem~\ref{main}. It preserves the large families of marks, which suffice for the last assertion.
 
+\section*{Scope of the formal verification}
+The Lean theorem \texttt{SJT.perfect\_class} takes a sequence of partial functions and a program on tuples of finite words whose positive answers persist under extension. It constructs the slow order, the frontiers and their compact perfect limit in record space. It proves the common table property of Section~\ref{table} and the measure, category and coding assertions of Section~4. In particular the same path always decodes to the same data, even for two different input tapes.
+
+The formal statement uses open tests with the specified measure bounds and applies to every tape outside at least one component of the tree test. The choices in Lean are classical. Their effective implementation relies on the searches in Sections~\ref{finite} and~\ref{table}. In particular $H$ can decide the extension question because a positive answer has a finite witness. The oracle algorithms, the binary encodings, the passage to the two reducibilities and Section~\ref{consequences} are proved in the text.
+
 \section*{Acknowledgment}
-Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the question, developed the construction and proofs, searched the literature, wrote the manuscript and carried out the accompanying finite checks. The checks concern the finite combinatorics and measure estimates. The proofs of the theorems are given in the text.
+Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the question, developed the construction and proofs, searched the literature, wrote the manuscript, and implemented and ran the Lean proofs and the finite Python checks.
 
 \begin{thebibliography}{9}
 \bibitem{ty}
