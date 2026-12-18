@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=5000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -41,14 +35,19 @@
 \newcommand{\cat}{\mathbin{{}^{\smallfrown}}}
 \newcommand{\de}{\delta}
 \hypersetup{pdftitle={SJT reducibility does not imply LR reducibility},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries SJT reducibility does not imply LR reducibility\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.1
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.1, 15 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 We answer a question of Downey and Greenberg, asked again by Nies at the 2026 Tianyuan workshop. There is a perfect class $\Pn$ such that every finite join of members is SJT reducible to the halting set, yet every $2$-random real loses its randomness relative to a comeager set of members of $\Pn$. Thus even a Turing ideal inside a single SJT lower cone can have no LR upper bound. The main difficulty is to offer many independent rare events to the paths while keeping the number of possible computational outcomes small. We split a path repeatedly, imposing a local bound on future expenditure on each side branch. A computation can introduce different values at just one split. Suppressing the side branches at the splits where a short trace is at risk leaves enough events to capture any prescribed $2$-random real.
 
