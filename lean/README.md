@@ -2,7 +2,7 @@
 
 The main theorem is [SJT.perfect_class](SJT.lean). Given any program whose finite positive answers persist under extension, and any sequence of partial numerical functions, it constructs a common slow order, successive frontiers, one table of lists, and a nonempty compact perfect class in record space. The theorem proves the shared-list property, two families of open tests with the required measure bounds, dense capture of prescribed tapes, continuous data coding, and the existence of a captured tape passing any prescribed countable list of tests.
 
-## What the quantifiers say
+## Quantifiers in the program specification
 
 * A program can ask about tuples of any positive finite arity. Its output on streams is defined by the existence of a finite witness. The index is supplied to the program independently of the tuple.
 * The sequence of partial functions need not be a listing of orders. Every listed function that is a positive nondecreasing order eventually dominates the constructed bound. The cardinal bounds hold for the common table before choosing the tuple or external order. For each fixed tuple of distinct paths and each permitted bound, changing finitely many lists suffices. These changes need not be uniform.
