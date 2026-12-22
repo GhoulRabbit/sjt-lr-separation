@@ -52,7 +52,7 @@
 We answer a question of Downey and Greenberg, asked again by Nies at the 2026 Tianyuan workshop. There is a perfect class $\Pn$ such that every finite join of members is SJT reducible to the halting set, yet every $2$-random real loses its randomness relative to a comeager set of members of $\Pn$. Thus even a Turing ideal inside a single SJT lower cone can have no LR upper bound. The main difficulty is to offer many independent rare events to the paths while keeping the number of possible computational outcomes small. We split a path repeatedly, imposing a local bound on future expenditure on each side branch. A computation can introduce different values at just one split. Suppressing the side branches at the splits where a short trace is at risk leaves enough events to capture any prescribed $2$-random real.
 
 
-\section{A question about two weak reducibilities}
+\section{Separation of SJT and LR reducibility}
 
 A trace gives a short list of possible outputs of an oracle computation. How much power over randomness can an oracle retain if another oracle can produce arbitrarily short traces for it? With a computable tracing oracle, strong jump-traceability implies $K$-triviality \cite{dg}, hence lowness for Martin-Löf randomness. With two oracles a familiar proof step becomes problematic. In particular, the oracle being traced may have no access to the lists.
 
@@ -90,7 +90,7 @@ Taking any $R\in\ML^H$ and $D=R$ gives
 
 As Greenberg and Turetsky explain in \cite[Section 4.4]{gt}, when $B\leT A$ the implication holds by relativizing the lowness argument. An adaptive proof can then define computations in response to new trace entries. The present witnesses necessarily lack this access. Ng's theorem \cite[Theorem 6.2.1]{ng}, as reported in \cite[after Proposition 4.2]{gnt}, already gives a perfect class below $H$ in SJT reducibility. Perfectness alone gives no way to spend enough measure across that class to affect randomness. We build the measure requirement into the splitting step, while tracing even computations that use several distinct paths.
 
-\subsection{The cost of a split}
+\subsection{Trace costs of branching}
 
 Suppose a path has a budget $b$ left for its randomness test. The budget pays for events at their probabilities. Make $k$ incompatible extensions and give each a separate event of probability $b/2$. The path will pay for only one event, but an observer choosing the path after seeing the random real has $k$ chances. A computation that reads the choice may now require $k$ different trace entries. Deciding all computations with smaller allowances \emph{before} the split has a drawback. Reaching those decisions may use up almost all of $b$. Increasing $k$ to compensate introduces more computations with insufficient allowance.
 
@@ -166,7 +166,7 @@ We need a positive nondecreasing unbounded function $g$ computable in $H$ such t
 \]
 Once $j\ge\max(2,i)$, any order $h=\varphi_i$ has reached $j$ by $u_j$. Moreover $\{e:g(e)<d\}=[0,u_d)$ for $d\ge1$. This gives both desired properties. The function $g$ is an auxiliary bound. The orders in the definition of SJT reducibility remain computable.
 
-\subsection{Choosing which queries to decide}
+\subsection{Selection of decidable queries}
 
 Let
 \[
@@ -305,7 +305,7 @@ The Lean theorem \texttt{SJT.perfect\_class} takes a sequence of partial functio
 The formal statement uses open tests with the specified measure bounds and applies to every tape outside at least one component of the tree test. The choices in Lean are classical. Their effective implementation relies on the searches in Sections~\ref{finite} and~\ref{table}. In particular $H$ can decide the extension question because a positive answer has a finite witness. The oracle algorithms, the binary encodings, the passage to the two reducibilities and Section~\ref{consequences} are proved in the text.
 
 \section*{Acknowledgment}
-Zirun Nie proposed the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected the question, developed the construction and proofs, searched the literature, wrote the manuscript, and implemented and ran the Lean proofs and the finite Python checks.
+I proposed the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected the question, developed the construction and proofs, searched the literature, wrote the manuscript, and implemented and ran the Lean proofs and the finite Python checks.
 
 \begin{thebibliography}{9}
 \bibitem{ty}

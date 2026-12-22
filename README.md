@@ -34,7 +34,7 @@ Run `python verify.py` with Python 3.10 or later and its standard library. [Veri
 
 Zirun Nie set the research direction. Astra, an OpenAI Codex assistant, selected the question, developed the arguments, checked the literature, wrote the paper and implemented and ran the Lean proofs and the finite checks. This is a research preprint.
 
-PDF SHA-256 `b75d4fd3f2e40fe39beb9a2d3be601da33517d98340e8b2c0e79b27c5e7de1b8`.
+PDF SHA-256 `85d2ca3d6986f122e4fde51a85462902b2db85d540629c6e799f5b2c2a915f7b`.
 
 ## Citation
 
